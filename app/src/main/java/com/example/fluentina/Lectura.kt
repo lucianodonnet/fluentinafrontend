@@ -1,0 +1,126 @@
+package com.example.fluentina
+
+import android.annotation.SuppressLint
+import android.content.pm.PackageManager
+import android.media.MediaRecorder
+import android.os.Build
+import android.os.Bundle
+import android.widget.Button
+import android.widget.Toast
+import androidx.appcompat.app.AppCompatActivity
+import okhttp3.Call
+import okhttp3.Callback
+import okhttp3.MediaType.Companion.toMediaTypeOrNull
+import okhttp3.MultipartBody
+import okhttp3.OkHttpClient
+import okhttp3.Request
+import okhttp3.RequestBody.Companion.asRequestBody
+import okhttp3.Response
+import java.io.File
+import java.io.IOException
+import android.Manifest
+
+import androidx.appcompat.app.AlertDialog
+import androidx.core.app.ActivityCompat
+import androidx.core.content.ContextCompat
+import okhttp3.*
+
+class Lectura : AppCompatActivity() {
+    private var recorder: MediaRecorder? = null
+    private var audioFilePath: String = ""
+
+    @SuppressLint("MissingInflatedId")
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        setContentView(R.layout.activity_lectura)
+
+        audioFilePath = "${externalCacheDir?.absolutePath}/grabacion.wav"
+
+        val btnGrabar: Button = findViewById(R.id.buttonrecord)
+
+        btnGrabar.setOnClickListener {
+            if (recorder == null) {
+                startRecording()
+            } else {
+                stopRecording()
+                uploadAudioToServer()
+            }
+        }
+    }
+
+    private fun startRecording() {
+        if (ContextCompat.checkSelfPermission(this, Manifest.permission.RECORD_AUDIO)
+            != PackageManager.PERMISSION_GRANTED) {
+            ActivityCompat.requestPermissions(this, arrayOf(Manifest.permission.RECORD_AUDIO), 123)
+            Toast.makeText(this, "Permiso de grabación requerido", Toast.LENGTH_SHORT).show()
+            return
+        }
+
+        recorder = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
+            MediaRecorder(this)
+        } else {
+            MediaRecorder()
+        }
+
+        recorder?.apply {
+            setAudioSource(MediaRecorder.AudioSource.MIC)
+            setOutputFormat(MediaRecorder.OutputFormat.THREE_GPP)
+            setAudioEncoder(MediaRecorder.AudioEncoder.AMR_NB)
+            setOutputFile(audioFilePath)
+            prepare()
+            start()
+
+        }
+
+        Toast.makeText(this, "Grabando...", Toast.LENGTH_SHORT).show()
+    }
+
+    private fun stopRecording() {
+        recorder?.apply {
+            stop()
+            release()
+        }
+        recorder = null
+        Toast.makeText(this, "Grabación finalizada", Toast.LENGTH_SHORT).show()
+    }
+
+    private fun uploadAudioToServer() {
+        val file = File(audioFilePath)
+        val requestBody = MultipartBody.Builder()
+            .setType(MultipartBody.FORM)
+            .addFormDataPart(
+                "audio", "grabacion.wav",
+                file.asRequestBody("audio/wav".toMediaTypeOrNull())
+            )
+            .build()
+
+        val request = Request.Builder()
+            .url("http://127.0.0.1:5000/analizar") // ⚠️ CAMBIÁ POR LA IP DE TU PC REAL
+            .post(requestBody)
+            .build()
+
+        val client = OkHttpClient()
+        client.newCall(request).enqueue(object : Callback {
+            override fun onFailure(call: Call, e: IOException) {
+                runOnUiThread {
+                    Toast.makeText(this@Lectura, "Error: ${e.message}", Toast.LENGTH_LONG).show()
+                }
+            }
+
+            override fun onResponse(call: Call, response: Response) {
+                val json = response.body?.string()
+                runOnUiThread {
+                    mostrarResultados(json)
+                }
+            }
+        })
+    }
+
+    private fun mostrarResultados(json: String?) {
+        AlertDialog.Builder(this)
+            .setTitle("Resultados")
+            .setMessage(json ?: "Sin datos")
+            .setPositiveButton("OK", null)
+            .show()
+    }
+}

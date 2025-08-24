@@ -8,7 +8,11 @@
     android:fitsSystemWindows="true"
     android:background="@color/primary_color"
     tools:context=".MainActivity">
-
+    <FrameLayout
+        android:id="@+id/fragmentContainer"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:layout_margin="16dp" />
     <!-- //Solapa superior -->
     <View
         android:id="@+id/solapaSuperior"
@@ -18,18 +22,6 @@
         android:layout_gravity="top" />
 
     <!-- //Solapa inferior -->
-
-
-    <!-- //Contenido principal -->
-    <LinearLayout
-        android:id="@+id/linearLayout"
-        android:layout_width="match_parent"
-        android:layout_height="match_parent"
-        android:layout_marginTop="50dp"
-        android:layout_marginBottom="70dp">
-
-    </LinearLayout>
-
     <FrameLayout
         android:id="@+id/solapaInferior"
         android:layout_width="match_parent"
@@ -39,121 +31,125 @@
 
         <ImageView
             android:id="@+id/logoSMT"
-            android:layout_width="100dp"
-            android:layout_height="100dp"
+            android:layout_width="40dp"
+            android:layout_height="40dp"
             android:layout_gravity="center"
             android:contentDescription="Logo SMT"
-            android:src="@drawable/Logo_SMT"
+            android:src="@drawable/logo_sanmiguelt"
             android:scaleType="centerInside" />
     </FrameLayout>
 
-    <LinearLayout
-        android:id="@+id/contenedorInterfaz"
+    <!-- //Contenido principal -->
+    <ScrollView
         android:layout_width="match_parent"
-        android:layout_height="671dp"
-        android:gravity="center_horizontal"
-        android:orientation="vertical"
-        android:padding="16dp"
-        app:layout_anchor="@+id/linearLayout"
-        app:layout_anchorGravity="center">
+        android:layout_height="match_parent"
+        android:layout_marginTop="50dp"
+        android:layout_marginBottom="50dp">
 
-        <ImageView
-            android:id="@+id/logoApp"
-            android:layout_width="180dp"
-            android:layout_height="140dp"
-            android:layout_margin="16dp"
-            android:contentDescription="Logo de la aplicación"
-            android:scaleType="centerInside"
-            android:src="@drawable/LogoCMT" />
-
-        <TextView
-            android:id="@+id/tituloPrincipal"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:fontFamily="@font/poppins_extra_bold"
-            android:padding="5dp"
-            android:text="Centro Integral Municipal de Tartamudez"
-            android:textAlignment="center"
-            android:textColor="@color/white"
-            android:textSize="20sp" />
-
-        <TextView
-            android:id="@+id/tituloFluentina"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:fontFamily="@font/titanone_regular"
-            android:padding="18dp"
-            android:text="Fluentina"
-            android:textColor="@color/white"
-            android:textSize="30sp" />
-
-        <TextView
-            android:id="@+id/tituloBienvenido"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:fontFamily="@font/poppins_semi_bold"
-            android:padding="2dp"
-            android:text="Bienvenido"
-            android:textColor="@color/white"
-            android:textSize="25sp" />
-
-        <TextView
-            android:id="@+id/IniciarSesion"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:fontFamily="@font/poppins_semi_bold"
-            android:padding="5dp"
-            android:text="INICIAR SESION"
-            android:textColor="@color/white"
-            android:textSize="18sp" />
-
-        <EditText
-            android:id="@+id/email"
+        <LinearLayout
+            android:id="@+id/contenedorInterfaz"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:ems="10"
-            android:hint="Email o teléfono"
-            android:inputType="textEmailAddress"
-            android:textAlignment="center"
-            android:textColorHint="@color/white"
-            android:textColor="@color/white" />
+            android:gravity="center_horizontal"
+            android:orientation="vertical"
+            android:padding="16dp">
 
-        <EditText
-            android:id="@+id/password"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:ems="10"
-            android:hint="Contraseña"
-            android:textColorHint="@color/white"
-            android:inputType="textPassword"
-            android:textAlignment="center"
-            android:textColor="@color/white" />
+            <ImageView
+                android:id="@+id/logoApp"
+                android:layout_width="180dp"
+                android:layout_height="140dp"
+                android:layout_margin="16dp"
+                android:contentDescription="Logo de la aplicación"
+                android:scaleType="centerInside"
+                android:src="@drawable/logo_centromunicipal"/>
 
-        <Button
-            android:id="@+id/btnFindUser"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="16dp"
-            android:layout_marginBottom="16dp"
-            android:background="@drawable/rounded_button_secundary"
-            android:text="Ingresar"
-            android:backgroundTint="@null"
-            android:textColor="@color/white" />
+            <TextView
+                android:id="@+id/tituloPrincipal"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:fontFamily="@font/poppins_extra_bold"
+                android:padding="5dp"
+                android:text="Centro Integral Municipal de Tartamudez"
+                android:textAlignment="center"
+                android:textColor="@color/white"
+                android:textSize="20sp" />
 
-        <TextView
-            android:id="@+id/Registrase"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:fontFamily="@font/poppins_semi_bold"
-            android:padding="8dp"
-            android:textAlignment="center"
-            android:text="¿Aún no tienes cuenta? \nRegistrate"
-            android:textColor="@color/white"
-            android:textSize="10sp" />
+            <TextView
+                android:id="@+id/tituloFluentina"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:fontFamily="@font/titanone_regular"
+                android:padding="18dp"
+                android:text="Fluentina"
+                android:textColor="@color/white"
+                android:textSize="30sp" />
 
+            <TextView
+                android:id="@+id/tituloBienvenido"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:fontFamily="@font/poppins_semi_bold"
+                android:padding="2dp"
+                android:text="Bienvenido"
+                android:textColor="@color/white"
+                android:textSize="25sp" />
 
-    </LinearLayout>
+            <TextView
+                android:id="@+id/IniciarSesion"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:fontFamily="@font/poppins_semi_bold"
+                android:padding="5dp"
+                android:text="INICIAR SESIÓN"
+                android:textColor="@color/white"
+                android:textSize="18sp" />
+
+            <EditText
+                android:id="@+id/email"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:ems="10"
+                android:hint="Email o teléfono"
+                android:inputType="textEmailAddress"
+                android:textAlignment="center"
+                android:textColorHint="@color/white"
+                android:textColor="@color/white" />
+
+            <EditText
+                android:id="@+id/password"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:ems="10"
+                android:hint="Contraseña"
+                android:inputType="textPassword"
+                android:textAlignment="center"
+                android:textColorHint="@color/white"
+                android:textColor="@color/white" />
+
+            <Button
+                android:id="@+id/btnFindUser"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
+                android:layout_marginBottom="16dp"
+                android:background="@drawable/rounded_button_secundary"
+                android:text="Ingresar"
+                android:backgroundTint="@null"
+                android:textColor="@color/white" />
+
+            <TextView
+                android:id="@+id/Registrase"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:fontFamily="@font/poppins_semi_bold"
+                android:padding="8dp"
+                android:textAlignment="center"
+                android:text="¿Aún no tienes cuenta? \nRegistrate"
+                android:textColor="@color/white"
+                android:textSize="10sp" />
+
+        </LinearLayout>
+    </ScrollView>
 
     <!-- //Cierre contenido principal -->
-
 </androidx.coordinatorlayout.widget.CoordinatorLayout>

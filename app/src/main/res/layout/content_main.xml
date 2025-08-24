@@ -146,7 +146,7 @@
             android:layout_height="100dp"
             android:layout_gravity="center"
             android:contentDescription="Logo SMT"
-            android:src="@drawable/Logo_SMT"
+            android:src="@drawable/logo_sanmiguelt"
             android:scaleType="centerInside" />
     </FrameLayout>
 

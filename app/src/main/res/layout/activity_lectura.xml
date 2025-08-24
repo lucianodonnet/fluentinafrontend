@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.coordinatorlayout.widget.CoordinatorLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:fitsSystemWindows="true"
+    android:background="@color/primary_color"
+    tools:context=".MainActivity">
+
+    <!-- //Solapa superior -->
+    <View
+        android:id="@+id/solapaSuperior"
+        android:layout_width="match_parent"
+        android:layout_height="50dp"
+        android:background="@drawable/solapa_superior"
+        android:layout_gravity="top" />
+
+    <!-- //Solapa inferior -->
+    <FrameLayout
+        android:id="@+id/solapaInferior"
+        android:layout_width="match_parent"
+        android:layout_height="50dp"
+        android:layout_gravity="bottom"
+        android:background="@drawable/solapa_inferior">
+
+        <ImageView
+            android:id="@+id/logoSMT"
+            android:layout_width="100dp"
+            android:layout_height="100dp"
+            android:layout_gravity="center"
+            android:contentDescription="Logo SMT"
+            android:src="@drawable/logo_sanmiguelt"
+            android:scaleType="centerInside" />
+    </FrameLayout>
+
+    <!-- //Contenido principal -->
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:layout_marginTop="50dp"
+        android:layout_marginBottom="50dp">
+
+        <LinearLayout
+            android:id="@+id/contenedorInterfaz"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:gravity="center_horizontal"
+            android:padding="16dp">
+
+            <TextView
+                android:id="@+id/tituloHola"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:fontFamily="@font/font_poppins_extrabold"
+                android:text="PRACTICA DE LECTURA\nEl Osito"
+                android:textAlignment="center"
+                android:textColor="@color/white"
+                android:textSize="28sp"
+                android:layout_marginTop="10dp" />
+
+            <View
+                android:layout_width="match_parent"
+                android:layout_height="2dp"
+                android:background="@android:color/white"
+                android:layout_marginTop="4dp"/>
+
+            <TextView
+                android:id="@+id/textCuentoTimo"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Había una vez un osito llamado Timo que vivía en un bosque donde los árboles susurraban secretos. Un día, encontró una hoja dorada que brillaba como el sol. “¡Debe ser mágica!”, pensó. La llevó a sus amigos: Lila la ardilla y Bruno el búho sabio. Juntos descubrieron que la hoja podía hacer crecer flores dondequiera que la tocaran. Decidieron recorrer el bosque y llenar los rincones tristes de color y alegría. Desde entonces, cada flor que encontraban les recordaba que la amistad podía hacer magia incluso sin hojas doradas. Y así, Timo aprendió que compartir es lo más mágico de todo."
+                android:textColor="@color/white"
+                android:textSize="18sp"
+                android:lineSpacingExtra="6dp"
+                android:padding="16dp"
+                android:textAlignment="center"
+                android:gravity="center_horizontal"
+                android:layout_marginTop="8dp"/>
+
+            <Button
+                android:id="@+id/buttonrecord"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Button" />
+
+            <!-- Aquí podés seguir agregando tus componentes -->
+        </LinearLayout>
+    </ScrollView>
+
+    <!-- //Cierre contenido principal -->
+
+</androidx.coordinatorlayout.widget.CoordinatorLayout>
