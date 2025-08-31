@@ -55,7 +55,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:fontFamily="@font/font_poppins_extrabold"
-                android:text="PRACTICA DE LECTURA\nEl Osito"
+                android:text="PRÁCTICA DE LECTURA\nEl Osito"
                 android:textAlignment="center"
                 android:textColor="@color/white"
                 android:textSize="28sp"
@@ -71,7 +71,7 @@
                 android:id="@+id/textCuentoTimo"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:text="Había una vez un osito llamado Timo que vivía en un bosque donde los árboles susurraban secretos. Un día, encontró una hoja dorada que brillaba como el sol. “¡Debe ser mágica!”, pensó. La llevó a sus amigos: Lila la ardilla y Bruno el búho sabio. Juntos descubrieron que la hoja podía hacer crecer flores dondequiera que la tocaran. Decidieron recorrer el bosque y llenar los rincones tristes de color y alegría. Desde entonces, cada flor que encontraban les recordaba que la amistad podía hacer magia incluso sin hojas doradas. Y así, Timo aprendió que compartir es lo más mágico de todo."
+                android:text="Aquí irá el fragmento del cuento cargado dinámicamente"
                 android:textColor="@color/white"
                 android:textSize="18sp"
                 android:lineSpacingExtra="6dp"
@@ -80,6 +80,33 @@
                 android:gravity="center_horizontal"
                 android:layout_marginTop="8dp" />
 
+            <!-- Navegación entre páginas -->
+            <LinearLayout
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:layout_gravity="center"
+                android:layout_marginTop="12dp">
+
+                <ImageButton
+                    android:id="@+id/btnAnterior"
+                    android:layout_width="48dp"
+                    android:layout_height="48dp"
+                    android:src="@drawable/baseline_arrow_back_ios_24"
+                    android:background="?attr/selectableItemBackgroundBorderless"
+                    android:contentDescription="Anterior" />
+
+                <ImageButton
+                    android:id="@+id/btnSiguiente"
+                    android:layout_width="48dp"
+                    android:layout_height="48dp"
+                    android:src="@drawable/baseline_arrow_forward_ios_24"
+                    android:background="?attr/selectableItemBackgroundBorderless"
+                    android:contentDescription="Siguiente"
+                    android:layout_marginStart="16dp" />
+            </LinearLayout>
+
+            <!-- Botón de grabación -->
             <ImageButton
                 android:id="@+id/imageButton"
                 android:layout_width="50dp"

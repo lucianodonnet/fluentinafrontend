@@ -19,24 +19,55 @@ import okhttp3.Response
 import java.io.File
 import java.io.IOException
 import android.Manifest
+import android.content.Context
+import android.widget.ImageButton
+import android.widget.TextView
 
 import androidx.appcompat.app.AlertDialog
 import androidx.core.app.ActivityCompat
+import androidx.core.content.ContentProviderCompat.requireContext
 import androidx.core.content.ContextCompat
+import com.google.gson.Gson
 import okhttp3.*
 
 class Lectura : AppCompatActivity() {
     private var recorder: MediaRecorder? = null
     private var audioFilePath: String = ""
+    private lateinit var cuento: Cuento
+    private var paginaActual = 0
 
-    @SuppressLint("MissingInflatedId")
+    @SuppressLint("MissingInflatedId", "WrongViewCast")
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_lectura)
 
+        cuento = cargarCuento(this)
+
+        val titulo = findViewById<TextView>(R.id.tituloHola)
+        val texto = findViewById<TextView>(R.id.textCuentoTimo)
+        val btnSiguiente = findViewById<ImageButton>(R.id.btnSiguiente)
+        val btnAnterior = findViewById<ImageButton>(R.id.btnAnterior)
+
+        titulo.text = "PRÁCTICA DE LECTURA\n${cuento.titulo}"
+        texto.text = cuento.paginas[paginaActual]
+
+        btnSiguiente.setOnClickListener {
+            if (paginaActual < cuento.paginas.size - 1) {
+                paginaActual++
+                texto.text = cuento.paginas[paginaActual]
+            }
+        }
+
+        btnAnterior.setOnClickListener {
+            if (paginaActual > 0) {
+                paginaActual--
+                texto.text = cuento.paginas[paginaActual]
+            }
+        }
+
         audioFilePath = "${externalCacheDir?.absolutePath}/grabacion.wav"
 
-        val btnGrabar: Button = findViewById(R.id.buttonrecord)
+        val btnGrabar: ImageButton = findViewById(R.id.buttonrecord)
 
         btnGrabar.setOnClickListener {
             if (recorder == null) {
@@ -122,5 +153,10 @@ class Lectura : AppCompatActivity() {
             .setMessage(json ?: "Sin datos")
             .setPositiveButton("OK", null)
             .show()
+    }
+
+    fun cargarCuento(context: Context): Cuento {
+        val json = context.assets.open("cuento.json").bufferedReader().use { it.readText() }
+        return Gson().fromJson(json, Cuento::class.java)
     }
 }
