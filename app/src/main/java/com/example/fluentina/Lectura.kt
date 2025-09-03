@@ -20,6 +20,7 @@ import java.io.File
 import java.io.IOException
 import android.Manifest
 import android.content.Context
+import android.content.Intent
 import android.widget.ImageButton
 import android.widget.TextView
 
@@ -29,6 +30,7 @@ import androidx.core.content.ContentProviderCompat.requireContext
 import androidx.core.content.ContextCompat
 import com.google.gson.Gson
 import okhttp3.*
+import java.util.concurrent.TimeUnit
 
 class Lectura : AppCompatActivity() {
     private var recorder: MediaRecorder? = null
@@ -126,11 +128,17 @@ class Lectura : AppCompatActivity() {
             .build()
 
         val request = Request.Builder()
-            .url("http://127.0.0.1:5000/analizar") // ⚠️ CAMBIÁ POR LA IP DE TU PC REAL
+            .url("http://192.168.1.3:5000/analizar") // ⚠️ CAMBIÁ POR LA IP DE TU PC REAL
             .post(requestBody)
             .build()
 
-        val client = OkHttpClient()
+        val client = OkHttpClient.Builder()
+            .connectTimeout(2, TimeUnit.MINUTES)   // tiempo para conectar con el servidor
+            .writeTimeout(2, TimeUnit.MINUTES)     // tiempo para enviar el audio
+            .readTimeout(2, TimeUnit.MINUTES)      // tiempo para esperar la respuesta
+            .callTimeout(3, TimeUnit.MINUTES)      // tiempo total de la llamada
+            .build()
+
         client.newCall(request).enqueue(object : Callback {
             override fun onFailure(call: Call, e: IOException) {
                 runOnUiThread {
@@ -141,18 +149,17 @@ class Lectura : AppCompatActivity() {
             override fun onResponse(call: Call, response: Response) {
                 val json = response.body?.string()
                 runOnUiThread {
-                    mostrarResultados(json)
+                    mostrarResultados(json) // ← mantiene tu flujo actual
                 }
             }
         })
+
     }
 
     private fun mostrarResultados(json: String?) {
-        AlertDialog.Builder(this)
-            .setTitle("Resultados")
-            .setMessage(json ?: "Sin datos")
-            .setPositiveButton("OK", null)
-            .show()
+        val intent = Intent(this, ActivityResultadosLectura::class.java) // si la clase todavía se llama así
+        intent.putExtra("resultados_json",json)
+        startActivity(intent)
     }
 
     fun cargarCuento(context: Context): Cuento {

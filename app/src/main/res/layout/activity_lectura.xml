@@ -63,7 +63,7 @@
 
             <View
                 android:layout_width="match_parent"
-                android:layout_height="2dp"
+                android:layout_height="wrap_content"
                 android:background="@android:color/white"
                 android:layout_marginTop="4dp" />
 
@@ -71,14 +71,13 @@
                 android:id="@+id/textCuentoTimo"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:text="Aquí irá el fragmento del cuento cargado dinámicamente"
-                android:textColor="@color/white"
-                android:textSize="18sp"
+                android:layout_marginTop="8dp"
+                android:gravity="center_horizontal"
                 android:lineSpacingExtra="6dp"
                 android:padding="16dp"
                 android:textAlignment="center"
-                android:gravity="center_horizontal"
-                android:layout_marginTop="8dp" />
+                android:textColor="@color/white"
+                android:textSize="18sp" />
 
             <!-- Navegación entre páginas -->
             <LinearLayout

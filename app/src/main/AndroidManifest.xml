@@ -20,6 +20,7 @@
         android:theme="@style/Theme.Fluentina"
         tools:targetApi="31">
         <activity android:name=".ActivityMain" />
+        <activity android:name=".ActivityResultadosLectura" />
         <activity
             android:name=".Lectura"
             android:exported="false" />
