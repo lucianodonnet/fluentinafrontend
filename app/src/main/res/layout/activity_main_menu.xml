@@ -5,7 +5,7 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="@color/primary_color"
-    tools:context=".ActivityMain">
+    tools:context=".MainMenuActivity">
 
     <!-- Solapa superior -->
     <View
@@ -72,6 +72,7 @@
                     android:layout_height="wrap_content"
                     android:orientation="vertical"
                     android:padding="16dp"
+                    android:id="@+id/layoutTest"
                     android:gravity="center_vertical">
 
                     <TextView

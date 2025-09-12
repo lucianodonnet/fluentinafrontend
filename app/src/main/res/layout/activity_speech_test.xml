@@ -1,0 +1,264 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.coordinatorlayout.widget.CoordinatorLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/primary_color"
+    tools:context=".SpeechTestActivity">
+
+    <!-- Solapa superior -->
+    <View
+        android:id="@+id/solapaSuperior"
+        android:layout_width="match_parent"
+        android:layout_height="50dp"
+        android:background="@drawable/solapa_superior"
+        android:layout_gravity="top" />
+
+    <!-- Solapa inferior -->
+    <FrameLayout
+        android:id="@+id/solapaInferior"
+        android:layout_width="match_parent"
+        android:layout_height="50dp"
+        android:layout_gravity="bottom"
+        android:background="@drawable/solapa_inferior">
+
+        <ImageView
+            android:id="@+id/logoSMT"
+            android:layout_width="100dp"
+            android:layout_height="100dp"
+            android:layout_gravity="center"
+            android:contentDescription="Logo SMT"
+            android:src="@drawable/logo_sanmiguelt"
+            android:scaleType="centerInside" />
+    </FrameLayout>
+
+    <!-- Contenido centrado con scroll -->
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:id="@+id/contenedorResultados"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:layout_marginTop="50dp"
+        android:layout_marginBottom="50dp"
+        android:padding="16dp">
+
+        <ScrollView
+            android:layout_width="409dp"
+            android:layout_height="630dp"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintHorizontal_bias="0.5"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintVertical_bias="0.5">
+
+            <LinearLayout
+                android:id="@+id/bloqueResultados"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:gravity="center"
+                android:layout_gravity="center"
+                android:padding="16dp">
+
+
+            <!-- Pregunta 1 -->
+                <TextView
+                    android:id="@+id/question1"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="8dp"
+                    android:fontFamily="@font/poppins_semi_bold"
+                    android:text="1) ¿Su hijo/a realiza esfuerzo para hablar?"
+                    android:textColor="@color/white"
+                    android:textSize="18sp" />
+
+                <RadioGroup
+                    android:id="@+id/rg_question1"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:fontFamily="@font/poppins_semi_bold"
+                    android:orientation="horizontal"
+                    >
+
+
+                    <RadioButton
+                        android:id="@+id/q1_si"
+                        android:textColor="@color/white"
+                        android:fontFamily="@font/poppins_semi_bold"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        app:buttonTint="@color/white"
+                        android:text="Sí" />
+
+                    <RadioButton
+                        android:textColor="@color/white"
+                        android:fontFamily="@font/poppins_semi_bold"
+                        android:id="@+id/q1_no"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        app:buttonTint="@color/white"
+                        android:text="No" />
+
+                    <RadioButton
+                        android:textColor="@color/white"
+                        android:fontFamily="@font/poppins_semi_bold"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        app:buttonTint="@color/white"
+                        android:id="@+id/q1_aveces"
+                        android:text="A veces" />
+                </RadioGroup>
+
+                <!-- Pregunta 2 -->
+                <TextView
+                    android:id="@+id/question2"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="16dp"
+                    android:layout_marginBottom="8dp"
+                    android:textColor="@color/white"
+                    android:fontFamily="@font/poppins_semi_bold"
+                    android:text="2) ¿Repite palabras, sílabas o sonidos más de dos veces?"
+                    android:textSize="18sp" />
+
+                <RadioGroup
+                    android:id="@+id/rg_question2"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal">
+
+                    <RadioButton
+                        android:textColor="@color/white"
+                        android:fontFamily="@font/poppins_semi_bold"
+                        app:buttonTint="@color/white"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:id="@+id/q2_si"
+                        android:text="Sí" />
+
+                    <RadioButton
+                        android:textColor="@color/white"
+                        android:fontFamily="@font/poppins_semi_bold"
+                        app:buttonTint="@color/white"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:id="@+id/q2_no"
+                        android:text="No" />
+
+                    <RadioButton
+                        android:textColor="@color/white"
+                        android:fontFamily="@font/poppins_semi_bold"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        app:buttonTint="@color/white"
+                        android:id="@+id/q2_aveces"
+                        android:text="A veces" />
+                </RadioGroup>
+
+                <!-- Pregunta 3 -->
+                <TextView
+                    android:id="@+id/question3"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:textColor="@color/white"
+                    android:fontFamily="@font/poppins_semi_bold"
+                    android:layout_marginTop="16dp"
+                    android:layout_marginBottom="8dp"
+                    android:text="3) ¿Tiende a susurrar, decir cosas al oído o se niega a hablar porque nota que le cuesta?"
+                    android:textSize="18sp" />
+
+                <RadioGroup
+                    android:id="@+id/rg_question3"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal">
+
+                    <RadioButton
+                        android:textColor="@color/white"
+                        android:fontFamily="@font/poppins_semi_bold"
+                        app:buttonTint="@color/white"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:id="@+id/q3_si"
+                        android:text="Sí" />
+
+                    <RadioButton
+                        android:textColor="@color/white"
+                        android:fontFamily="@font/poppins_semi_bold"
+                        app:buttonTint="@color/white"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:id="@+id/q3_no"
+                        android:text="No" />
+
+                    <RadioButton
+                        android:textColor="@color/white"
+                        android:fontFamily="@font/poppins_semi_bold"
+                        app:buttonTint="@color/white"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:id="@+id/q3_aveces"
+                        android:text="A veces" />
+                </RadioGroup>
+
+                <!-- Pregunta 4 -->
+                <TextView
+                    android:id="@+id/question4"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:textColor="@color/white"
+                    android:fontFamily="@font/poppins_semi_bold"
+                    android:layout_marginTop="16dp"
+                    android:layout_marginBottom="8dp"
+                    android:text="4) ¿Manifiesta de algún modo que le cuesta hablar?"
+                    android:textSize="18sp" />
+
+                <RadioGroup
+                    android:id="@+id/rg_question4"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal">
+
+                    <RadioButton
+                        android:textColor="@color/white"
+                        android:fontFamily="@font/poppins_semi_bold"
+                        app:buttonTint="@color/white"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:id="@+id/q4_si"
+                        android:text="Sí" />
+
+                    <RadioButton
+                        android:textColor="@color/white"
+                        android:fontFamily="@font/poppins_semi_bold"
+                        app:buttonTint="@color/white"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:id="@+id/q4_no"
+                        android:text="No" />
+
+                    <RadioButton
+                        android:textColor="@color/white"
+                        android:fontFamily="@font/poppins_semi_bold"
+                        app:buttonTint="@color/white"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:id="@+id/q4_aveces"
+                        android:text="A veces" />
+                </RadioGroup>
+
+                <androidx.appcompat.widget.AppCompatButton
+                    android:id="@+id/btnSalir"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="Enviar"
+                    android:textColor="@color/white"
+                    android:background="@drawable/rounded_button_secundary"
+                    android:layout_marginTop="32dp" />
+
+            </LinearLayout>
+        </ScrollView>
+    </androidx.constraintlayout.widget.ConstraintLayout>
+</androidx.coordinatorlayout.widget.CoordinatorLayout>

@@ -19,13 +19,14 @@
         android:supportsRtl="true"
         android:theme="@style/Theme.Fluentina"
         tools:targetApi="31">
-        <activity android:name=".ActivityMain" />
-        <activity android:name=".ActivityResultadosLectura" />
+        <activity android:name=".MainMenuActivity" />
+        <activity android:name=".SpeechTestActivity"/>
+        <activity android:name=".VoiceAnalysisActivity" />
         <activity
-            android:name=".Lectura"
+            android:name=".StoryReadingActivity"
             android:exported="false" />
         <activity
-            android:name=".LoginActivity"
+            android:name=".SignInActivity"
             android:exported="true"
             android:theme="@style/Theme.Fluentina">
             <intent-filter>

@@ -5,21 +5,21 @@ import android.os.Bundle
 import androidx.appcompat.app.AppCompatActivity
 import androidx.navigation.ui.AppBarConfiguration
 import android.widget.Button
-import com.example.fluentina.databinding.LoginBinding
+import com.example.fluentina.databinding.ActivitySignInBinding
 
 
-class LoginActivity : AppCompatActivity() {
+class SignInActivity : AppCompatActivity() {
 
     private lateinit var appBarConfiguration: AppBarConfiguration
-    private lateinit var binding: LoginBinding
+    private lateinit var binding: ActivitySignInBinding
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
 
-        binding = LoginBinding.inflate(layoutInflater)
+        binding = ActivitySignInBinding.inflate(layoutInflater)
         setContentView(binding.root)
         findViewById<Button>(R.id.btnFindUser).setOnClickListener {
-            val intent = Intent(this, ActivityMain::class.java) // si la clase todavía se llama así
+            val intent = Intent(this, MainMenuActivity::class.java) // si la clase todavía se llama así
             startActivity(intent)
         }
 

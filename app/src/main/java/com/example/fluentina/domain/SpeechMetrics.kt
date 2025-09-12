@@ -1,6 +1,6 @@
-package com.example.fluentina
+package com.example.fluentina.domain
 
-data class ResultadosLectura(
+data class metrics(
     val wpm:Float,
     val pausas_largas:List<Float>,
     val pausa_maxima:Float,
