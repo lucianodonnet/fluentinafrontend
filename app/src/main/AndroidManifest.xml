@@ -19,14 +19,14 @@
         android:supportsRtl="true"
         android:theme="@style/Theme.Fluentina"
         tools:targetApi="31">
-        <activity android:name=".MainMenuActivity" />
-        <activity android:name=".SpeechTestActivity"/>
-        <activity android:name=".VoiceAnalysisActivity" />
+        <activity android:name=".presentation.MainMenuActivity" />
+        <activity android:name=".presentation.SpeechTestActivity"/>
+        <activity android:name=".presentation.VoiceAnalysisActivity" />
         <activity
-            android:name=".StoryReadingActivity"
+            android:name=".presentation.StoryReadingActivity"
             android:exported="false" />
         <activity
-            android:name=".SignInActivity"
+            android:name=".presentation.SignInActivity"
             android:exported="true"
             android:theme="@style/Theme.Fluentina">
             <intent-filter>

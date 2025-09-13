@@ -1,9 +1,10 @@
-package com.example.fluentina
+package com.example.fluentina.presentation
 
 import android.content.Intent
 import android.os.Bundle
 import android.widget.LinearLayout
 import androidx.appcompat.app.AppCompatActivity
+import com.example.fluentina.R
 import com.example.fluentina.databinding.ActivityMainMenuBinding
 
 class MainMenuActivity : AppCompatActivity() {

@@ -1,7 +1,7 @@
 package com.example.fluentina.navigation
 import android.content.Context
 import android.content.Intent
-import com.example.fluentina.VoiceAnalysisActivity
+import com.example.fluentina.presentation.VoiceAnalysisActivity
 
 class NavigationManager {
     object NavigationHelper  {

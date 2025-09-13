@@ -1,10 +1,11 @@
-package com.example.fluentina
+package com.example.fluentina.presentation
 
 import android.content.Intent
 import android.os.Bundle
 import androidx.appcompat.app.AppCompatActivity
 import androidx.navigation.ui.AppBarConfiguration
 import android.widget.Button
+import com.example.fluentina.R
 import com.example.fluentina.databinding.ActivitySignInBinding
 
 

@@ -1,7 +1,8 @@
-package com.example.fluentina
+package com.example.fluentina.presentation
 
 import android.os.Bundle
 import androidx.appcompat.app.AppCompatActivity
+import com.example.fluentina.R
 
 class SpeechTestActivity: AppCompatActivity()  {
     override fun onCreate(savedInstanceState: Bundle?) {

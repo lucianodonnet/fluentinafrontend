@@ -1,14 +1,16 @@
-package com.example.fluentina
+package com.example.fluentina.presentation
 import android.annotation.SuppressLint
 import android.os.Bundle
 import androidx.appcompat.app.AppCompatActivity
 import android.content.Context
 import android.widget.ImageButton
 import android.widget.TextView
+import com.example.fluentina.R
 import com.example.fluentina.audio.AudioRecorder
 import com.example.fluentina.domain.Story
 import com.example.fluentina.network.AudioUploader
 import com.google.gson.Gson
+
 
 class StoryReadingActivity : AppCompatActivity() {
     private lateinit var story: Story
@@ -27,8 +29,10 @@ class StoryReadingActivity : AppCompatActivity() {
         val texto = findViewById<TextView>(R.id.textCuentoTimo)
         val btnSiguiente = findViewById<ImageButton>(R.id.btnSiguiente)
         val btnAnterior = findViewById<ImageButton>(R.id.btnAnterior)
-        audioRecorder = AudioRecorder(this, this)
-        audioUploader=AudioUploader()
+        val sessionId = "luciano_" + System.currentTimeMillis() //Mofidicar cundo tenga Login
+        audioRecorder = AudioRecorder(this, this, sessionId)
+        audioUploader = AudioUploader(sessionId) // ←
+
 
         titulo.text = "PRÁCTICA DE LECTURA\n${story.titulo}"
         texto.text = story.paginas[paginaActual]
@@ -52,11 +56,13 @@ class StoryReadingActivity : AppCompatActivity() {
         val btnGrabar: ImageButton = findViewById(R.id.buttonrecord)
 
         btnGrabar.setOnClickListener {
-            if (!audioRecorder.estaGrabando()) {
-                audioRecorder.startRecording()
+            if (!audioRecorder.isRecording()) {
+                audioRecorder.startRecordingLoop()
             } else {
-                audioRecorder.stopRecording()
-                audioUploader.uploadAudioToServer(this)
+                audioRecorder.stopRecordingLoop()
+                android.os.Handler(android.os.Looper.getMainLooper()).postDelayed({
+                    audioUploader.finalizarSesion(this)
+                }, 5000)
             }
         }
     }
